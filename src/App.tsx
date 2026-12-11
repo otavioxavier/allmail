@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query"
 import { ThemeProvider } from "next-themes"
 import { api } from "@/lib/api"
@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { Welcome } from "@/components/Welcome"
 import { Mail } from "@/components/Mail"
 import { Authorize } from "@/components/Authorize"
+import { readGate, writeGate } from "@/lib/gate-cache"
 import { Skeleton } from "@/components/ui/skeleton"
 
 const FADE = "animate-in fade-in duration-300 motion-reduce:animate-none"
@@ -35,8 +36,19 @@ function GateSkeleton() {
 }
 
 function Gate() {
-  const { data: accounts, refetch } = useQuery({ queryKey: ["accounts"], queryFn: api.accounts })
-  const keychain = useQuery({ queryKey: ["keychain"], queryFn: api.keychainStatus, enabled: !!accounts?.length, staleTime: Infinity })
+  // Cached snapshot from the last run: renders instantly, then both queries revalidate in the background.
+  const [snap] = useState(readGate)
+  const { data: accounts, refetch } = useQuery({
+    queryKey: ["accounts"], queryFn: api.accounts,
+    initialData: snap?.accounts, initialDataUpdatedAt: 0,
+  })
+  const keychain = useQuery({
+    queryKey: ["keychain"], queryFn: api.keychainStatus, enabled: !!accounts?.length, staleTime: Infinity, refetchOnMount: "always",
+    initialData: snap?.keychainReady ? ("ready" as const) : undefined, initialDataUpdatedAt: 0,
+  })
+  useEffect(() => {
+    if (accounts) writeGate({ accounts, keychainReady: keychain.data === "ready" })
+  }, [accounts, keychain.data])
   if (!accounts) return <GateSkeleton />
   if (accounts.length && (keychain.isLoading || !keychain.data)) return <GateSkeleton />
   if (accounts.length && keychain.data === "needs_auth") return <Authorize accounts={accounts} onDone={() => keychain.refetch()} />
