@@ -6,6 +6,10 @@
 
 > **Status:** early (pre-1.0). The app targets **macOS** today (credentials live in the macOS Keychain). The interface is currently in Brazilian Portuguese.
 
+## Download
+
+Download the latest build from the [Releases page](https://github.com/otavioxavier/allmail/releases). Allmail is pre-1.0 and currently ships for Apple Silicon Macs only. The app is not notarized yet, so on first launch macOS may block it; see the install notes in the release.
+
 ## Features
 
 - Several Gmail accounts in a single unified inbox, with a per-account label on each thread.
