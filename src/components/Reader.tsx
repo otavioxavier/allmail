@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import DOMPurify from "dompurify"
 import { ArchiveIcon, BellOffIcon, CheckIcon, ForwardIcon, InboxIcon, MoreHorizontalIcon, ReplyIcon, Trash2Icon } from "lucide-react"
-import { openUrl } from "@tauri-apps/plugin-opener"
+import { openExternal } from "@/lib/safe-url"
 import { toast } from "sonner"
 import { api, type Msg, type Thread, type ThreadAction } from "@/lib/api"
 import { fullDate, initials, senderEmail, senderName } from "@/lib/format"
@@ -45,18 +45,20 @@ function Body({ m, allowImages }: { m: Msg; allowImages: boolean }) {
 
   // Only our own nonce'd script may run in the frame (the mail is sanitized and the CSP blocks any
   // other script). It reports the content height, which is what sizes the frame.
-  const sizer = `<script nonce="${nonce}">(function(){var measure=${measureHeight.toString()};var last=0;function m(){var h=measure(document);if(h&&Math.abs(h-last)>1){last=h;parent.postMessage({allmailH:h,id:${JSON.stringify(id)}},"*")}}addEventListener("load",m,true);document.fonts&&document.fonts.ready.then(m);new ResizeObserver(m).observe(document.documentElement);new ResizeObserver(m).observe(document.body);[0,200,800,2000,5000].forEach(function(t){setTimeout(m,t)});m()})()</script>`
+  const sizer = `<script nonce="${nonce}">(function(){var measure=${measureHeight.toString()};var last=0;function m(){var h=measure(document);if(h&&Math.abs(h-last)>1){last=h;parent.postMessage({allmailH:h,id:${JSON.stringify(id)}},"*")}}addEventListener("load",m,true);document.fonts&&document.fonts.ready.then(m);new ResizeObserver(m).observe(document.documentElement);new ResizeObserver(m).observe(document.body);[0,200,800,2000,5000].forEach(function(t){setTimeout(m,t)});m();function L(e){var a=e.target&&e.target.closest&&e.target.closest("a[href],area[href]");if(!a)return;var h=a.getAttribute("href")||"";e.preventDefault();if(e.isTrusted&&h&&h.charAt(0)!=="#")parent.postMessage({allmailLink:a.href,id:${JSON.stringify(id)}},"*")}document.addEventListener("click",L,true);document.addEventListener("auxclick",L,true);document.addEventListener("mouseover",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a&&!a.title)a.title=a.href})})()</script>`
   const csp = `default-src 'none'; script-src 'nonce-${nonce}'; img-src data: cid: ${allowImages ? "https: http:" : ""}; style-src 'unsafe-inline'`
   // Dark theme: emails without colors of their own follow the theme; styled emails stay light on purpose (rounded card).
   const themed = resolvedTheme === "dark" && !hasOwnColors(doc)
   const darkCss = themed ? `html{color-scheme:dark;background:${DARK_CANVAS.bg};color:${DARK_CANVAS.fg}}a{color:${DARK_CANVAS.link}}` : "html{color-scheme:light}"
-  const srcDoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${csp}"><base target="_blank"><style>${darkCss}body{margin:0;font:14px -apple-system,system-ui,sans-serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}html{overflow:hidden}html,body{height:auto!important;min-height:0!important}body{display:flow-root}[style*="vh"]{height:auto!important;min-height:0!important}</style>${doc}${sizer}`
+  const srcDoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${csp}"><style>${darkCss}body{margin:0;font:14px -apple-system,system-ui,sans-serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}html{overflow:hidden}html,body{height:auto!important;min-height:0!important}body{display:flow-root}[style*="vh"]{height:auto!important;min-height:0!important}</style>${doc}${sizer}`
 
   useEffect(() => {
     function onMessage(e: MessageEvent) {
       if (e.source !== frame.current?.contentWindow) return
-      const d = e.data as { allmailH?: number; id?: string } | null
-      if (d && d.id === id && typeof d.allmailH === "number") setH(Math.min(d.allmailH + 4, 30000))
+      const d = e.data as { allmailH?: number; allmailLink?: string; id?: string } | null
+      if (!d || d.id !== id) return
+      if (typeof d.allmailH === "number") setH(Math.min(d.allmailH + 4, 30000))
+      else if (typeof d.allmailLink === "string") openExternal(d.allmailLink).catch((err) => toast.error(String(err)))
     }
     window.addEventListener("message", onMessage)
     return () => window.removeEventListener("message", onMessage)
@@ -65,7 +67,7 @@ function Body({ m, allowImages }: { m: Msg; allowImages: boolean }) {
   return (
     <iframe
       ref={frame}
-      sandbox="allow-scripts allow-same-origin allow-popups"
+      sandbox="allow-scripts allow-same-origin"
       srcDoc={srcDoc}
       className={resolvedTheme === "dark" && !themed ? "w-full rounded-lg border-0" : "w-full border-0"}
       style={{ height: h }}
@@ -79,7 +81,7 @@ async function unsubscribe(account: string, m: Msg, onDone: (account: string, fr
   const t = toast.loading("Cancelando inscrição…")
   try {
     const r = await api.unsubscribe(account, m.list_unsubscribe, m.list_unsubscribe_post)
-    if (r.startsWith("open:")) { await openUrl(r.slice(5)); toast.success("Abrimos a página de cancelamento no navegador", { id: t }) }
+    if (r.startsWith("open:")) { if (!(await openExternal(r.slice(5)))) throw new Error("Link de cancelamento inválido"); toast.success("Abrimos a página de cancelamento no navegador", { id: t }) }
     else { toast.success("Inscrição cancelada", { id: t }); onDone(account, m.from) }
   } catch (e) {
     toast.error(String(e), { id: t })
