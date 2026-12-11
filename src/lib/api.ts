@@ -1,4 +1,16 @@
-import { invoke } from "@tauri-apps/api/core"
+import { invoke as tauriInvoke, type InvokeArgs } from "@tauri-apps/api/core"
+
+/** In dev builds, logs how long each backend command takes (never logs arguments: they can hold emails). */
+const invoke: typeof tauriInvoke = import.meta.env.DEV
+  ? async <T,>(cmd: string, args?: InvokeArgs) => {
+      const t0 = performance.now()
+      try {
+        return await tauriInvoke<T>(cmd, args)
+      } finally {
+        console.debug(`[invoke] ${cmd} ${(performance.now() - t0).toFixed(0)}ms`)
+      }
+    }
+  : tauriInvoke
 
 export type Thread = {
   id: string
