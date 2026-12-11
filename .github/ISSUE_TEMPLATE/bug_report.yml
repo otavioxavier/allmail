@@ -1,0 +1,23 @@
+name: Bug report
+description: Something is not working as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include real email content, addresses, passwords or tokens. For security problems use the private reporting flow in SECURITY.md.
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: What did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes: { label: OS and version }
+  - type: dropdown
+    id: account
+    attributes:
+      label: Account type
+      options: [Gmail via OAuth, Gmail via app password (IMAP), Not account related]
