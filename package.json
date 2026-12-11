@@ -1,7 +1,7 @@
 {
   "name": "allmail",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A minimal, local-first desktop email client that brings several Gmail accounts into one inbox.",
   "license": "MIT",
   "author": "Otavio Xavier",
