@@ -1,10 +1,10 @@
 [package]
 name = "app"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
-license = ""
-repository = ""
+description = "A minimal, local-first desktop email client that brings several Gmail accounts into one inbox."
+authors = ["Otavio Xavier"]
+license = "MIT"
+repository = "https://github.com/otavioxavier/allmail"
 edition = "2024"
 rust-version = "1.92"
 

@@ -2,12 +2,20 @@
   "name": "allmail",
   "private": true,
   "version": "0.0.0",
+  "description": "A minimal, local-first desktop email client that brings several Gmail accounts into one inbox.",
+  "license": "MIT",
+  "author": "Otavio Xavier",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/otavioxavier/allmail.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
