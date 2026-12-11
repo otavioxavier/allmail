@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AllMail – Mockup do ícone</title>
+<style>
+  :root{--fix:url(assets/logo-original.jpg);--bad:url(assets/icon.png)}
+  *{box-sizing:border-box}
+  body{margin:0;padding:48px 32px 80px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:#f2f2f4;color:#111}
+  h1{font-weight:650;margin:0 0 6px;font-size:28px}
+  .sub{color:#666;margin:0 0 36px}
+  h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:48px 0 16px}
+  .row{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+  .tag.bad,.tag.ok{background:#000;color:#fff}
+
+  /* ---------- ícone ---------- */
+  .ic{aspect-ratio:1;border-radius:22.37%;overflow:hidden;background:#fff center/cover no-repeat;position:relative}
+  .ic.fix{background-image:var(--fix)}
+  .ic.bad{background-image:var(--bad);border-radius:0;overflow:visible}
+  .ic.fix::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+  /* ---------- Mac ---------- */
+  .mac{width:760px;max-width:100%}
+  .screen{border-radius:14px 14px 0 0;aspect-ratio:16/10;position:relative;overflow:hidden;border:10px solid #1b1b1d;border-bottom:0;
+    background:radial-gradient(120% 90% at 20% 10%,#7aa7ff 0%,#6a5cff 38%,#a24bd6 70%,#ff8fb1 100%)}
+  .base{height:14px;background:linear-gradient(#d9d9dc,#b9b9bd);border-radius:0 0 14px 14px;width:104%;margin-left:-2%}
+  .menubar{height:24px;background:rgba(255,255,255,.28);backdrop-filter:blur(20px);display:flex;align-items:center;gap:16px;padding:0 14px;font-size:12px;color:#fff;font-weight:500}
+  .menubar b{font-weight:700}
+  .win{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:62%;background:rgba(250,250,252,.92);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+  .win .bar{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#ececef}
+  .win .bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .win .body{display:flex;gap:20px;align-items:center;padding:22px}
+  .win .body .ic{width:96px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .win .body h3{margin:0 0 4px;font-size:17px}.win .body p{margin:0;font-size:12px;color:#777}
+  .dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;padding:8px 10px;
+    background:rgba(255,255,255,.32);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.4);border-radius:20px}
+  .dock .ic,.dock .ph{width:52px;border-radius:22.37%}
+  .dock .ic.fix{box-shadow:0 4px 10px rgba(0,0,0,.3)}
+  .dock .ic.bad{width:52px}
+  .ph{aspect-ratio:1;border-radius:22.37%;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+
+  /* ---------- iOS ---------- */
+  .phone{width:300px;border-radius:48px;padding:11px;background:#1b1b1d;box-shadow:0 30px 60px rgba(0,0,0,.3),inset 0 0 0 2px #444}
+  .ios{border-radius:38px;aspect-ratio:9/19.5;position:relative;overflow:hidden;
+    background:radial-gradient(130% 80% at 30% 0%,#ffd6a5 0%,#ff9a8b 35%,#7b6cf6 75%,#3b2f8f 100%);padding:54px 20px 0}
+  .island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000}
+  .time{position:absolute;top:13px;left:26px;color:#fff;font-weight:600;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px}
+  .app{text-align:center;color:#fff;font-size:9.5px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .app .ic,.app .ph{width:100%;margin-bottom:4px}
+  .app .ic.bad{width:100%}
+  .idock{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:12px;border-radius:32px;background:rgba(255,255,255,.28);backdrop-filter:blur(20px)}
+  .idock .ph,.idock .ic{width:100%}
+  .hbar{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:100px;height:4px;border-radius:2px;background:#fff;opacity:.85}
+
+  /* ---------- ampliado ---------- */
+  .sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+  .sizes figure{margin:0;text-align:center;font-size:12px;color:#666}
+  .sizes .ic{margin:0 auto 8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .sizes .ic.bad{box-shadow:none}
+</style>
+
+<h1>AllMail – ícone da ponte</h1>
+<p class="sub">Mockup em macOS e iOS. O ícone atual (<code>assets/icon.png</code>) está com problema; ao lado, a versão corrigida a partir do arquivo original.</p>
+
+<h2>O que está errado</h2>
+<div class="row">
+  <div>
+    <span class="tag bad">Atual</span>
+    <div class="sizes"><figure><div class="ic bad" style="width:220px"></div>quadrado branco desalinhado<br>dentro de fundo preto</figure></div>
+  </div>
+  <div>
+    <span class="tag ok">Corrigido</span>
+    <div class="sizes"><figure><div class="ic fix" style="width:220px"></div>arte original, máscara<br>arredondada limpa</figure></div>
+  </div>
+</div>
+
+<h2>macOS</h2>
+<div class="row">
+  <div class="mac">
+    <span class="tag ok">Corrigido</span>
+    <div class="screen">
+      <div class="menubar"><b>AllMail</b><span>Arquivo</span><span>Editar</span><span>Visualizar</span><span>Janela</span></div>
+      <div class="win">
+        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+        <div class="body"><div class="ic fix"></div><div><h3>AllMail</h3><p>Versão 1.0 · Todas as suas contas em um lugar</p></div></div>
+      </div>
+      <div class="dock">
+        <div class="ph" style="background:linear-gradient(#5ac8fa,#007aff)"></div>
+        <div class="ph" style="background:linear-gradient(#ffd60a,#ff9f0a)"></div>
+        <div class="ic fix"></div>
+        <div class="ph" style="background:linear-gradient(#34c759,#248a3d)"></div>
+        <div class="ph" style="background:linear-gradient(#ff6b6b,#d92d20)"></div>
+      </div>
+    </div>
+    <div class="base"></div>
+  </div>
+  <div class="mac" style="width:420px">
+    <span class="tag bad">Atual</span>
+    <div class="screen" style="aspect-ratio:16/10">
+      <div class="menubar"><b>AllMail</b></div>
+      <div class="dock" style="padding:8px 10px">
+        <div class="ph" style="background:linear-gradient(#5ac8fa,#007aff)"></div>
+        <div class="ic bad"></div>
+        <div class="ph" style="background:linear-gradient(#34c759,#248a3d)"></div>
+      </div>
+    </div>
+    <div class="base"></div>
+  </div>
+</div>
+
+<h2>iOS</h2>
+<div class="row">
+  <div>
+    <span class="tag ok">Corrigido</span>
+    <div class="phone"><div class="ios">
+      <div class="island"></div><div class="time">9:41</div>
+      <div class="grid">
+        <div class="app"><div class="ph" style="background:linear-gradient(#5ac8fa,#007aff)"></div>Safari</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#ffd60a,#ff9f0a)"></div>Notas</div>
+        <div class="app"><div class="ic fix"></div>AllMail</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#34c759,#248a3d)"></div>Mapas</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#ff6b6b,#d92d20)"></div>Fotos</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#af52de,#6e2bb3)"></div>Música</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#8e8e93,#48484a)"></div>Ajustes</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#ff9500,#c93400)"></div>Relógio</div>
+      </div>
+      <div class="idock">
+        <div class="ph" style="background:linear-gradient(#34c759,#248a3d)"></div>
+        <div class="ph" style="background:linear-gradient(#5ac8fa,#007aff)"></div>
+        <div class="ic fix"></div>
+        <div class="ph" style="background:linear-gradient(#ff6b6b,#d92d20)"></div>
+      </div>
+      <div class="hbar"></div>
+    </div></div>
+  </div>
+  <div>
+    <span class="tag bad">Atual</span>
+    <div class="phone"><div class="ios">
+      <div class="island"></div><div class="time">9:41</div>
+      <div class="grid">
+        <div class="app"><div class="ph" style="background:linear-gradient(#5ac8fa,#007aff)"></div>Safari</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#ffd60a,#ff9f0a)"></div>Notas</div>
+        <div class="app"><div class="ic bad"></div>AllMail</div>
+        <div class="app"><div class="ph" style="background:linear-gradient(#34c759,#248a3d)"></div>Mapas</div>
+      </div>
+      <div class="hbar"></div>
+    </div></div>
+  </div>
+</div>
+
+<h2>Tamanhos</h2>
+<div class="sizes">
+  <figure><div class="ic fix" style="width:128px"></div>128</figure>
+  <figure><div class="ic fix" style="width:64px"></div>64</figure>
+  <figure><div class="ic fix" style="width:32px"></div>32</figure>
+  <figure><div class="ic fix" style="width:16px"></div>16</figure>
+</div>
+</html>

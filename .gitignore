@@ -1,0 +1,57 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+src-tauri/target
+src-tauri/gen
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.cer
+*.mobileprovision
+*.keystore
+*.jks
+tauri.key
+tauri.key.pub
+.tauri/
+
+# Local data, caches, tooling
+*.db
+*.sqlite
+*.sqlite3
+*.mbox
+*.eml
+.claude/
+tmp/
+.tmp-*/
+coverage/
+src-tauri/gen/
+*.dmg
+*.app

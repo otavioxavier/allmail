@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>allmail</title>
+    <script>
+      // Tema antes do primeiro quadro (next-themes guarda em localStorage "theme"; padrão = sistema)
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || "system";
+          var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Splash: aparece antes do React montar (o React substitui o conteúdo de #root). Cores = --background do tema. */
+      html { background: #fff; color-scheme: light; }
+      html.dark { background: #0a0a0a; color-scheme: dark; }
+      body { margin: 0; }
+      #splash { position: fixed; inset: 0; display: grid; place-items: center; }
+      #splash .box { display: grid; justify-items: center; gap: 20px; animation: splash-in 300ms ease-out both; }
+      #splash img { width: 56px; height: 56px; border-radius: 14px; }
+      #splash .ring { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(128,128,128,.3); border-top-color: rgba(128,128,128,.9); animation: splash-spin 800ms linear infinite; }
+      @keyframes splash-spin { to { transform: rotate(360deg); } }
+      @keyframes splash-in { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #splash .box { animation: none; } #splash .ring { animation: none; border-top-color: rgba(128,128,128,.3); } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="splash" role="status" aria-label="Carregando"><div class="box"><img src="/logo.png" alt="" /><div class="ring"></div></div></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

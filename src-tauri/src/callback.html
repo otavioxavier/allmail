@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AllMail</title>
+<style>
+:root{--bg:#fafafa;--fg:#18181b;--mut:#71717a;--card:rgba(250,250,250,.82);--bd:#e4e4e7;--ok:#16a34a;--gl:#a1a1aa}
+@media(prefers-color-scheme:dark){:root{--bg:#09090b;--fg:#fafafa;--mut:#a1a1aa;--card:rgba(9,9,11,.8);--bd:#27272a;--ok:#4ade80;--gl:#71717a}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+canvas{position:fixed;inset:0;opacity:.5}
+.card{position:relative;width:340px;padding:32px 28px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+h1{margin:18px 0 6px;font-size:20px;font-weight:600}p{margin:0;color:var(--mut)}
+svg{width:72px;height:72px;overflow:visible}
+.ring{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:176;stroke-dashoffset:176;transform-origin:center;transform:rotate(-90deg);animation:draw .7s .25s ease-out forwards}
+.tick{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .85s ease-out forwards}
+.pulse{fill:var(--ok);opacity:0;transform-origin:center;animation:pulse 1s .9s ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes pulse{0%{opacity:.3;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="card">
+  <svg viewBox="0 0 64 64"><circle class="pulse" cx="32" cy="32" r="28"/><circle class="ring" cx="32" cy="32" r="28"/><path class="tick" d="M20 33l8 8 17-18"/></svg>
+  <h1>__TITLE__</h1>
+  <p>__TEXT__</p>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=<>/\\|{}[]';
+const fs=16,cs=getComputedStyle(document.documentElement);let cols,rows,g;
+function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.ceil(c.width/fs*1.6/1.6);rows=Math.ceil(c.height/fs);g=Array.from({length:cols*rows},()=>ch[Math.random()*ch.length|0]);}
+function draw(){x.clearRect(0,0,c.width,c.height);x.font=fs+'px ui-monospace,Menlo,monospace';x.fillStyle=cs.getPropertyValue('--gl');
+for(let i=0;i<g.length;i++){if(Math.random()<.01)g[i]=ch[Math.random()*ch.length|0];x.globalAlpha=.25+((i*2654435761>>>0)%100)/160;x.fillText(g[i],(i%cols)*fs,((i/cols|0)+1)*fs)}}
+size();addEventListener('resize',size);draw();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(draw,90);
+</script></body></html>
