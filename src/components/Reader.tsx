@@ -16,6 +16,8 @@ import { Kbd } from "@/components/ui/kbd"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { measureHeight } from "@/lib/measure"
+import { DARK_CANVAS, hasOwnColors } from "@/lib/email-theme"
+import { useTheme } from "next-themes"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 type Props = {
@@ -34,6 +36,7 @@ function Body({ m, allowImages }: { m: Msg; allowImages: boolean }) {
   const id = useId()
   const nonce = useMemo(() => crypto.randomUUID().replace(/-/g, ""), [])
   const [h, setH] = useState(120)
+  const { resolvedTheme } = useTheme()
 
   const doc = useMemo(() => {
     if (!m.html) return `<pre style="white-space:pre-wrap;font:14px -apple-system,system-ui,sans-serif;margin:0">${DOMPurify.sanitize(m.text ?? "")}</pre>`
@@ -44,7 +47,10 @@ function Body({ m, allowImages }: { m: Msg; allowImages: boolean }) {
   // other script). It reports the content height, which is what sizes the frame.
   const sizer = `<script nonce="${nonce}">(function(){var measure=${measureHeight.toString()};var last=0;function m(){var h=measure(document);if(h&&Math.abs(h-last)>1){last=h;parent.postMessage({allmailH:h,id:${JSON.stringify(id)}},"*")}}addEventListener("load",m,true);document.fonts&&document.fonts.ready.then(m);new ResizeObserver(m).observe(document.documentElement);new ResizeObserver(m).observe(document.body);[0,200,800,2000,5000].forEach(function(t){setTimeout(m,t)});m()})()</script>`
   const csp = `default-src 'none'; script-src 'nonce-${nonce}'; img-src data: cid: ${allowImages ? "https: http:" : ""}; style-src 'unsafe-inline'`
-  const srcDoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${csp}"><base target="_blank"><style>body{margin:0;font:14px -apple-system,system-ui,sans-serif;color-scheme:light dark;overflow-wrap:anywhere}img{max-width:100%;height:auto}html{overflow:hidden}html,body{height:auto!important;min-height:0!important}body{display:flow-root}[style*="vh"]{height:auto!important;min-height:0!important}</style>${doc}${sizer}`
+  // Dark theme: emails without colors of their own follow the theme; styled emails stay light on purpose (rounded card).
+  const themed = resolvedTheme === "dark" && !hasOwnColors(doc)
+  const darkCss = themed ? `html{color-scheme:dark;background:${DARK_CANVAS.bg};color:${DARK_CANVAS.fg}}a{color:${DARK_CANVAS.link}}` : "html{color-scheme:light}"
+  const srcDoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${csp}"><base target="_blank"><style>${darkCss}body{margin:0;font:14px -apple-system,system-ui,sans-serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}html{overflow:hidden}html,body{height:auto!important;min-height:0!important}body{display:flow-root}[style*="vh"]{height:auto!important;min-height:0!important}</style>${doc}${sizer}`
 
   useEffect(() => {
     function onMessage(e: MessageEvent) {
@@ -61,7 +67,7 @@ function Body({ m, allowImages }: { m: Msg; allowImages: boolean }) {
       ref={frame}
       sandbox="allow-scripts allow-same-origin allow-popups"
       srcDoc={srcDoc}
-      className="w-full border-0"
+      className={resolvedTheme === "dark" && !themed ? "w-full rounded-lg border-0" : "w-full border-0"}
       style={{ height: h }}
       title="mensagem"
     />
